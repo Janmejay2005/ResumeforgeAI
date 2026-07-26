@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeForge AI — Your First Internship Resume in 60 Seconds</title>
+    <meta name="description" content="Generate ATS-optimized resumes and cover letters for Indian college students applying for internships in 60 seconds. Powered by Google Gemini AI.">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Razorpay Checkout SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header style="border-bottom: 1px solid var(--border-glass); padding: 18px 0; background: rgba(9, 13, 22, 0.8); backdrop-filter: blur(12px); sticky: top: 0; z-index: 50;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #6366f1, #ec4899); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div>
+                    <span class="brand-font" style="font-size: 1.35rem; font-weight: 800; background: linear-gradient(90deg, #ffffff, #a5b4fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">ResumeForge <span style="font-size: 0.8rem; background: rgba(99, 102, 241, 0.2); color: #818cf8; padding: 2px 8px; border-radius: 12px; border: 1px solid rgba(99, 102, 241, 0.4); -webkit-text-fill-color: initial;">AI</span></span>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: -2px;">Powered by Google Gemini</p>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <span style="font-size: 0.85rem; color: #34d399; background: rgba(16, 185, 129, 0.1); padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                    <i class="fa-solid fa-bolt"></i> 60-Sec ATS Resume
+                </span>
+                <span style="font-size: 0.9rem; font-weight: 700; color: #ffffff;">₹49 <span style="font-weight: normal; font-size: 0.75rem; color: var(--text-muted);">/ download</span></span>
+            </div>
+        </div>
+    </header>
+
+    <main style="max-width: 1200px; margin: 0 auto; padding: 40px 20px;">
+
+        <!-- HERO BANNER -->
+        <div style="text-align: center; margin-bottom: 40px;" class="fade-in">
+            <h1 style="font-size: 2.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 12px; background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Your First Internship Resume,<br/>Written by AI in 60 Seconds
+            </h1>
+            <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 680px; margin: 0 auto 24px auto; line-height: 1.6;">
+                Tailored for Indian college students (B.Tech, BCA, BBA, MBA). Paste any job description from Internshala or LinkedIn and get an ATS-optimized single-page resume & cover letter.
+            </p>
+        </div>
+
+        <!-- SECTION 1: INTAKE FORM -->
+        <section id="sectionIntake" class="glass-panel fade-in" style="padding: 36px; max-width: 900px; margin: 0 auto;">
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid var(--border-glass); padding-bottom: 16px;">
+                <div>
+                    <h2 style="font-size: 1.35rem; font-weight: 700; color: #ffffff;">Fill Your Details</h2>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Provide your background or click sample pre-fill for instant demo</p>
+                </div>
+                <button type="button" id="btnSampleProfile" class="btn-sample">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Try Sample Profile
+                </button>
+            </div>
+
+            <form id="intakeForm">
+                
+                <!-- Role Type Selector -->
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label class="form-label">Target Role Category</label>
+                    <input type="hidden" name="role_type" id="role_type" value="Tech">
+                    <div class="role-badge-container">
+                        <div class="role-badge active" data-role="Tech"><i class="fa-solid fa-code"></i> Tech / Software</div>
+                        <div class="role-badge" data-role="Marketing"><i class="fa-solid fa-bullhorn"></i> Marketing / Growth</div>
+                        <div class="role-badge" data-role="Finance"><i class="fa-solid fa-chart-line"></i> Finance / Analytics</div>
+                        <div class="role-badge" data-role="HR"><i class="fa-solid fa-users"></i> HR / Operations</div>
+                        <div class="role-badge" data-role="Design"><i class="fa-solid fa-pen-nib"></i> UI/UX Design</div>
+                    </div>
+                </div>
+
+                <!-- Personal Info Grid -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Janmejay Kumar Singh" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="janmejay@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone Number</label>
+                        <input type="text" id="phone" name="phone" class="form-input" placeholder="+91 98765 43210">
+                    </div>
+                </div>
+
+                <!-- College Info Grid -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                    <div class="form-group">
+                        <label class="form-label" for="college">College / University *</label>
+                        <input type="text" id="college" name="college" class="form-input" placeholder="e.g. LNCT Bhopal" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="branch">Degree / Branch *</label>
+                        <input type="text" id="branch" name="branch" class="form-input" placeholder="e.g. B.Tech Computer Science" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="year">Graduation Year *</label>
+                        <input type="text" id="year" name="year" class="form-input" placeholder="e.g. 2026" required>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-group">
+                    <label class="form-label" for="skills">Skills & Technologies (Comma Separated) *</label>
+                    <input type="text" id="skills" name="skills" class="form-input" placeholder="e.g. Python, FastAPI, React, SQL, Git, REST APIs" required>
+                </div>
+
+                <!-- Projects Grid -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px;">
+                    <div class="form-group">
+                        <label class="form-label" for="project1">Project 1 *</label>
+                        <textarea id="project1" name="project1" class="form-textarea" placeholder="Describe Project 1 (e.g. E-commerce website using Python & React for student items)..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="project2">Project 2 *</label>
+                        <textarea id="project2" name="project2" class="form-textarea" placeholder="Describe Project 2 (e.g. AI Chatbot using Gemini API for campus query assistance)..." required></textarea>
+                    </div>
+                </div>
+
+                <!-- Internships & Achievements -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px;">
+                    <div class="form-group">
+                        <label class="form-label" for="internships">Internships / Work Experience (Optional)</label>
+                        <input type="text" id="internships" name="internships" class="form-input" placeholder="e.g. Web Dev Intern at Tech Solutions (2 months)">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="achievements">Key Achievements / Clubs</label>
+                        <input type="text" id="achievements" name="achievements" class="form-input" placeholder="e.g. Top 10 Hackathon Winner, Odyssey Club Lead">
+                    </div>
+                </div>
+
+                <!-- Target Job Description (JD) -->
+                <div class="form-group" style="margin-top: 10px;">
+                    <label class="form-label" for="job_description" style="color: #a5b4fc;">
+                        <i class="fa-solid fa-paste"></i> Paste Job Description (JD) from Internshala / LinkedIn *
+                    </label>
+                    <textarea id="job_description" name="job_description" class="form-textarea" style="min-height: 120px;" placeholder="Paste the job requirements, responsibilities, or skills required for the internship role..." required></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="submit" id="btnGenerate" class="btn-primary" style="font-size: 1.1rem; padding: 16px 36px;">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate ATS Resume & Cover Letter
+                    </button>
+                    <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 10px;">
+                        <i class="fa-solid fa-lock"></i> Free preview & ATS score. Pay ₹49 only when downloading final PDF.
+                    </p>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- SECTION 2: LOADING STATE -->
+        <section id="sectionLoading" class="glass-panel hidden fade-in" style="padding: 60px; max-width: 600px; margin: 40px auto; text-align: center;">
+            <div style="display: flex; justify-content: center; margin-bottom: 24px;">
+                <div class="spinner" style="width: 48px; height: 48px; border-width: 4px; border-top-color: #6366f1;"></div>
+            </div>
+            <h3 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 8px;">Gemini AI is Crafting Your Resume</h3>
+            <p id="loadingText" style="font-size: 0.95rem; color: var(--text-muted);">Extracting job description keywords...</p>
+        </section>
+
+        <!-- SECTION 3: DASHBOARD & PREVIEW -->
+        <section id="sectionDashboard" class="hidden fade-in">
+            
+            <!-- Dashboard Grid -->
+            <div style="display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start;">
+                
+                <!-- LEFT COLUMN: ATS SCORE & TIPS -->
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    
+                    <!-- Score Meter Card -->
+                    <div class="glass-panel" style="padding: 24px; text-align: center;">
+                        <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; letter-spacing: 1px;">ATS Match Score</h4>
+                        
+                        <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+                            <div class="score-circle" id="scoreCircle" style="--score-pct: 88;">
+                                <div class="score-circle-inner">
+                                    <span class="score-val" id="scoreVal">88</span>
+                                    <span class="score-lbl">/ 100</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p style="font-size: 0.85rem; color: #34d399; font-weight: 600;">High ATS Compatibility</p>
+                    </div>
+
+                    <!-- Missing Keywords Card -->
+                    <div class="glass-panel" style="padding: 20px;">
+                        <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px;">Matched & Target Keywords</h4>
+                        <div id="missingKeywordsList"></div>
+                    </div>
+
+                    <!-- Strengths Card -->
+                    <div class="glass-panel" style="padding: 20px;">
+                        <h4 style="font-size: 0.85rem; text-transform: uppercase; color: #34d399; margin-bottom: 10px;">
+                            <i class="fa-solid fa-circle-check"></i> Key Strengths
+                        </h4>
+                        <ul id="strengthsList" style="font-size: 0.85rem; color: var(--text-muted); list-style: none; padding-left: 0;"></ul>
+                    </div>
+
+                    <!-- Improvement Tips Card -->
+                    <div class="glass-panel" style="padding: 20px;">
+                        <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--warning); margin-bottom: 10px;">
+                            <i class="fa-solid fa-lightbulb"></i> Actionable Tips
+                        </h4>
+                        <ul id="improvementsList" style="font-size: 0.85rem; color: var(--text-muted); list-style: none; padding-left: 0;"></ul>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN: DOCUMENT PREVIEW & DOWNLOAD CTA -->
+                <div class="glass-panel" style="padding: 24px;">
+                    
+                    <!-- Top Action Bar -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-glass); padding-bottom: 14px;">
+                        <div style="display: flex; gap: 10px;">
+                            <button id="tabResume" class="tab-btn active"><i class="fa-regular fa-file-lines"></i> Resume Preview</button>
+                            <button id="tabCoverLetter" class="tab-btn"><i class="fa-regular fa-envelope"></i> Cover Letter</button>
+                        </div>
+
+                        <button id="btnWhatsappShare" class="btn-secondary" style="font-size: 0.85rem; color: #34d399; border-color: rgba(16, 185, 129, 0.3);">
+                            <i class="fa-brands fa-whatsapp"></i> Share on WhatsApp
+                        </button>
+                    </div>
+
+                    <!-- Document Preview Container -->
+                    <div class="preview-wrapper">
+                        
+                        <!-- Watermark Lock Overlay -->
+                        <div class="watermark-overlay" id="watermarkOverlay">
+                            <div class="watermark-banner">
+                                <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #6366f1, #ec4899); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto; color: white; font-size: 1.4rem;">
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                                <h3 style="font-size: 1.3rem; font-weight: 700; color: #ffffff; margin-bottom: 6px;">Your Resume is Ready!</h3>
+                                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;">
+                                    Unlock clean single-page PDF download + Cover Letter.
+                                </p>
+                                <button id="btnPayDownload" class="btn-primary" style="width: 100%; font-size: 1.05rem; padding: 14px;">
+                                    <i class="fa-solid fa-download"></i> Unlock & Download PDF — ₹49
+                                </button>
+                                <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 10px;">
+                                    Instant UPI / Card Payment via Razorpay
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Direct Download Button (After Payment) -->
+                        <div style="text-align: center; margin-bottom: 16px;">
+                            <button id="btnDirectDownload" class="btn-primary hidden" style="font-size: 1.05rem; padding: 14px 28px; background: linear-gradient(135deg, #10b981, #059669);">
+                                <i class="fa-solid fa-file-pdf"></i> Download PDF Resume Again
+                            </button>
+                        </div>
+
+                        <!-- Rendered Resume -->
+                        <div id="previewResume" class="preview-content-blurred"></div>
+                        
+                        <!-- Rendered Cover Letter -->
+                        <div id="previewCoverLetter" class="preview-content-blurred hidden"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer style="border-top: 1px solid var(--border-glass); padding: 30px 0; margin-top: 60px; text-align: center; color: var(--text-dim); font-size: 0.85rem;">
+        <p>ResumeForge AI — Built for Indian College Students | Built with Google Gemini</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
