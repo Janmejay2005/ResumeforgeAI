@@ -24,6 +24,12 @@
     font-family: 'Inter', sans-serif;
 }
 
+/* Utility class used by the vanilla-JS frontend. Keep this local instead of
+   relying on Tailwind, because this project ships a plain HTML UI. */
+.hidden {
+    display: none !important;
+}
+
 body {
     background-color: var(--bg-dark);
     color: var(--text-main);
@@ -262,6 +268,13 @@ h1, h2, h3, h4, .brand-font {
     user-select: none;
     padding: 30px;
     opacity: 0.8;
+}
+
+/* The generated document is intentionally paper-like so its text remains
+   readable against the dark application shell. */
+.preview-content-blurred,
+.preview-content-blurred * {
+    color: #0f172a;
 }
 
 .watermark-overlay {

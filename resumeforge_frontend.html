@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ResumeForge AI — Internship Resumes in 60 Seconds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --ink:       #0f0f10;
+      --ink-soft:  #4a4a55;
+      --ink-muted: #8888a0;
+      --surface:   #ffffff;
+      --surface-2: #f5f5f8;
+      --surface-3: #ededf2;
+      --accent:    #4f46e5;        /* indigo — trust + tech */
+      --accent-lt: #eef2ff;
+      --accent-dk: #3730a3;
+      --green:     #16a34a;
+      --green-lt:  #dcfce7;
+      --amber:     #d97706;
+      --amber-lt:  #fef3c7;
+      --red:       #dc2626;
+      --border:    #e2e2ea;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-pill {
+      font-size: 13px;
+      background: var(--accent-lt);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 3.5rem 2rem 3rem;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-lt);
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero-sub {
+      color: var(--ink-soft);
+      font-size: 16px;
+      max-width: 480px;
+      margin: 0 auto 2rem;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-header h2 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-body { padding: 1.5rem; }
+
+    /* ── FORM ── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+    input, select, textarea {
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      width: 100%;
+      transition: border-color 0.15s;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.08);
+    }
+    textarea { resize: vertical; min-height: 90px; }
+
+    .jd-area { min-height: 130px; }
+
+    /* ── ROLE CHIPS ── */
+    .role-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .role-chip {
+      font-size: 13px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .role-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .role-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ── GENERATE BUTTON ── */
+    .btn-generate {
+      width: 100%;
+      padding: 13px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      margin-top: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-generate:hover { background: var(--accent-dk); }
+    .btn-generate:active { transform: scale(0.98); }
+    .btn-generate:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ── LOADER ── */
+    .loader {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── RIGHT PANEL (preview + score) ── */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      padding: 3rem 2rem;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+    .empty-icon {
+      font-size: 40px;
+      margin-bottom: 1rem;
+      opacity: 0.4;
+    }
+    .empty-state p { font-size: 14px; }
+
+    /* ── RESUME PREVIEW ── */
+    .preview-wrap {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .preview-content {
+      padding: 1.5rem;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink);
+      filter: blur(0);
+      transition: filter 0.3s;
+    }
+    .preview-content.locked { filter: blur(5px); user-select: none; pointer-events: none; }
+
+    .resume-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .resume-contact {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+    .resume-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1.5px solid var(--accent-lt);
+      padding-bottom: 3px;
+      margin: 1rem 0 0.5rem;
+    }
+    .resume-bullet { margin-left: 1rem; margin-bottom: 3px; }
+    .resume-bullet::before { content: "▸ "; color: var(--accent); }
+
+    /* paywall overlay */
+    .paywall-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60%;
+      background: linear-gradient(to top, rgba(255,255,255,1) 40%, rgba(255,255,255,0));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      gap: 10px;
+    }
+    .paywall-overlay p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+    .btn-pay {
+      width: 100%;
+      padding: 12px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-pay:hover { background: #15803d; }
+
+    /* ── SCORE PANEL ── */
+    .score-panel {
+      display: none;
+    }
+    .score-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .score-ring-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .score-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) calc(var(--pct) * 1%), var(--surface-3) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .score-circle::before {
+      content: '';
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      background: var(--surface);
+      border-radius: 50%;
+    }
+    .score-num {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .score-label-text {
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .score-label-text strong {
+      display: block;
+      font-size: 15px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .tip-list { display: flex; flex-direction: column; gap: 8px; }
+    .tip-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+    }
+    .tip-item.good  { background: var(--green-lt); color: #14532d; }
+    .tip-item.warn  { background: var(--amber-lt); color: #78350f; }
+    .tip-item.miss  { background: #fee2e2; color: #7f1d1d; }
+    .tip-dot { font-size: 16px; flex-shrink: 0; margin-top: -1px; }
+
+    /* ── COVER LETTER ── */
+    .cover-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--ink-soft);
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.15s;
+    }
+    .cover-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .cover-toggle.open { border-color: var(--accent); color: var(--accent); }
+
+    .cover-body {
+      display: none;
+      padding: 1rem 1.5rem;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--border);
+    }
+    .cover-body.open { display: block; }
+    .cover-body p { margin-bottom: 0.75rem; }
+    .cover-body p:last-child { margin-bottom: 0; }
+
+    /* ── SHARE ROW ── */
+    .share-row {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .share-row.visible { display: flex; }
+    .btn-share {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s;
+    }
+    .btn-share:hover { border-color: #25d366; color: #15803d; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: transform 0.3s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 12px;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Resume<span>Forge</span> AI</a>
+  <span class="nav-pill">✦ Powered by Gemini</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-eyebrow">For Indian College Students</span>
+  <h1>Your internship resume,<br>written by <em>AI</em> in 60 seconds.</h1>
+  <p class="hero-sub">Paste a job description. Get an ATS-optimized resume tailored to that exact role. Download for ₹49.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">60s</span><span class="stat-label">Average generation time</span></div>
+    <div class="stat"><span class="stat-num">₹49</span><span class="stat-label">Per download</span></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">AI-written, ATS-ready</span></div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="container">
+
+  <!-- LEFT: FORM -->
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <div class="step-badge">1</div>
+        <h2>Your Details</h2>
+      </div>
+      <div class="card-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Janmejay Kumar Singh" />
+          </div>
+          <div class="field">
+            <label for="college">College</label>
+            <input type="text" id="college" placeholder="LNCT University, Bhopal" />
+          </div>
+          <div class="field">
+            <label for="branch">Branch</label>
+            <input type="text" id="branch" placeholder="BCA — AI & Data Analytics" />
+          </div>
+          <div class="field">
+            <label for="year">Year</label>
+            <select id="year">
+              <option value="">Select year</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>Final Year</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="skills">Skills (comma separated)</label>
+            <input type="text" id="skills" placeholder="Python, SQL, Excel, Power BI, Machine Learning" />
+          </div>
+          <div class="field full">
+            <label for="project1">Project 1 (name + 1 line)</label>
+            <input type="text" id="project1" placeholder="GAILSPRATAN — AI chatbot with PDF parsing and Flask backend" />
+          </div>
+          <div class="field full">
+            <label for="project2">Project 2 (name + 1 line)</label>
+            <input type="text" id="project2" placeholder="StateNews.ai — Hindi regional news portal for Madhya Pradesh" />
+          </div>
+          <div class="field full">
+            <label for="achievements">Achievements / Certifications</label>
+            <textarea id="achievements" placeholder="IEEE publication, Kaggle AI Agents certificate, Vice President of Odyssey club, CGPA 8.2"></textarea>
+          </div>
+          <div class="field full">
+            <label>Role Type</label>
+            <div class="role-chips">
+              <div class="role-chip active" data-role="Tech">💻 Tech</div>
+              <div class="role-chip" data-role="Data">📊 Data / Analytics</div>
+              <div class="role-chip" data-role="Marketing">📣 Marketing</div>
+              <div class="role-chip" data-role="Finance">💰 Finance</div>
+              <div class="role-chip" data-role="HR">🤝 HR</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 1.5rem;">
+      <div class="card-header">
+        <div class="step-badge">2</div>
+        <h2>Paste the Job Description</h2>
+      </div>
+      <div class="card-body">
+        <div class="field">
+          <label for="jd">Job Description (from Internshala, LinkedIn, etc.)</label>
+          <textarea id="jd" class="jd-area" placeholder="Paste the full job description here. The more detail, the better your resume will match.&#10;&#10;Example: We are looking for a Data Analytics Intern with knowledge of Python, SQL, and Excel. You will work on dashboards, data cleaning, and business insights reports..."></textarea>
+        </div>
+        <button class="btn-generate" id="generateBtn" onclick="generateResume()">
+          <div class="loader" id="loader"></div>
+          <span id="btnText">✦ Generate My Resume</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: PREVIEW + SCORE -->
+  <div class="right-col">
+
+    <!-- Resume Preview Card -->
+    <div class="card" id="previewCard">
+      <div class="card-header">
+        <div class="step-badge">3</div>
+        <h2>Your Resume Preview</h2>
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📄</div>
+        <p>Fill your details and paste a job description,<br>then click Generate.</p>
+      </div>
+
+      <!-- Resume content (shown after generation) -->
+      <div id="resumePreview" style="display:none;">
+        <div class="preview-wrap">
+          <div class="preview-content locked" id="resumeContent">
+            <!-- populated by JS -->
+          </div>
+          <div class="paywall-overlay" id="paywallOverlay">
+            <p>Your resume is ready. Download the full, clean PDF version.</p>
+            <button class="btn-pay" onclick="handlePayment()">
+              🔓 Download Resume — ₹49
+            </button>
+          </div>
+        </div>
+
+        <!-- Cover letter toggle -->
+        <div style="margin: 0 1.5rem 1rem;" id="coverSection" style="display:none;">
+          <button class="cover-toggle" id="coverToggle" onclick="toggleCover()">
+            <span>📝 View Cover Letter</span>
+            <span id="coverArrow">▾</span>
+          </button>
+          <div class="cover-body" id="coverBody">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <!-- Share row -->
+        <div class="share-row" id="shareRow">
+          <span>Know someone who needs this?</span>
+          <a class="btn-share" href="#" onclick="shareWhatsApp()">
+            💬 Share on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Score Card -->
+    <div class="card score-panel" id="scorePanel">
+      <div class="card-header">
+        <h2>ATS Score & Tips</h2>
+      </div>
+      <div class="card-body">
+        <div class="score-header">
+          <div class="score-ring-wrap">
+            <div class="score-circle" id="scoreCircle" style="--pct:0">
+              <span class="score-num" id="scoreNum">0</span>
+            </div>
+            <div class="score-label-text">
+              <strong id="scoreVerdict">Generating...</strong>
+              <span>ATS match score</span>
+            </div>
+          </div>
+        </div>
+        <div class="tip-list" id="tipList">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  ResumeForge AI — Built with Gemini · Made for Indian students · ₹49 per download<br>
+  <span style="margin-top:4px; display:block;">Powered by Google Gemini API · Part of Build with Gemini XPRIZE 2026</span>
+</footer>
+
+<script>
+  /* ─────────────────────────────
+     CONFIG — replace with your real backend URL
+     ───────────────────────────── */
+  const API_BASE = 'http://localhost:8000'; // change to your Render/Railway URL
+
+  /* ── ROLE CHIPS ── */
+  let selectedRole = 'Tech';
+  document.querySelectorAll('.role-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.role-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      selectedRole = chip.dataset.role;
+    });
+  });
+
+  /* ── GATHER FORM DATA ── */
+  function getFormData() {
+    return {
+      name:         document.getElementById('name').value.trim(),
+      college:      document.getElementById('college').value.trim(),
+      branch:       document.getElementById('branch').value.trim(),
+      year:         document.getElementById('year').value,
+      skills:       document.getElementById('skills').value.trim(),
+      project1:     document.getElementById('project1').value.trim(),
+      project2:     document.getElementById('project2').value.trim(),
+      achievements: document.getElementById('achievements').value.trim(),
+      role:         selectedRole,
+      jd:           document.getElementById('jd').value.trim(),
+    };
+  }
+
+  /* ── VALIDATE ── */
+  function validate(data) {
+    if (!data.name)    { showToast('Enter your name'); return false; }
+    if (!data.college) { showToast('Enter your college name'); return false; }
+    if (!data.skills)  { showToast('Add at least a few skills'); return false; }
+    if (!data.jd)      { showToast('Paste a job description'); return false; }
+    return true;
+  }
+
+  /* ── MAIN GENERATE FUNCTION ── */
+  async function generateResume() {
+    const data = getFormData();
+    if (!validate(data)) return;
+
+    setLoading(true);
+
+    try {
+      /* 
+        BACKEND CALL — your FastAPI endpoint
+        POST /generate → returns { resume, cover_letter, score, tips }
+        
+        For now we use mock data so you can build the UI.
+        Replace the mock below with the real fetch when your backend is ready.
+      */
+      
+      // ── MOCK RESPONSE (replace with real API call) ──
+      await sleep(2200); // simulate API delay
+      const result = getMockResult(data);
+      
+      // ── REAL API CALL (uncomment when backend is ready) ──
+      // const res = await fetch(`${API_BASE}/generate`, {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify(data)
+      // });
+      // if (!res.ok) throw new Error('Generation failed');
+      // const result = await res.json();
+
+      renderResume(result, data);
+      renderScore(result);
+
+    } catch (err) {
+      showToast('Something went wrong. Try again.');
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  /* ── RENDER RESUME ── */
+  function renderResume(result, data) {
+    const content = document.getElementById('resumeContent');
+
+    content.innerHTML = `
+      <div class="resume-name">${data.name || 'Your Name'}</div>
+      <div class="resume-contact">${data.college} · ${data.branch} · ${data.year} · your@email.com · +91 XXXXX XXXXX</div>
+
+      <div class="resume-section-title">Summary</div>
+      <p style="font-size:12px; color: var(--ink-soft);">${result.summary}</p>
+
+      <div class="resume-section-title">Skills</div>
+      <p style="font-size:12px;">${data.skills}</p>
+
+      <div class="resume-section-title">Projects</div>
+      ${result.projects.map(p => `
+        <p style="font-size:13px; font-weight:600; margin-bottom:2px;">${p.name}</p>
+        ${p.bullets.map(b => `<p class="resume-bullet" style="font-size:12px;">${b}</p>`).join('')}
+      `).join('')}
+
+      <div class="resume-section-title">Education</div>
+      <p style="font-size:12px;"><strong>${data.college}</strong> — ${data.branch}<br>${data.year} · CGPA: 8.X / 10</p>
+
+      <div class="resume-section-title">Achievements & Certifications</div>
+      ${data.achievements.split(',').map(a => `<p class="resume-bullet" style="font-size:12px;">${a.trim()}</p>`).join('')}
+    `;
+
+    // cover letter
+    document.getElementById('coverBody').innerHTML =
+      result.cover_letter.split('\n\n').map(p => `<p>${p}</p>`).join('');
+
+    // show everything
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('resumePreview').style.display = 'block';
+    document.getElementById('coverSection').style.display = 'block';
+    document.getElementById('shareRow').classList.add('visible');
+    document.getElementById('scorePanel').style.display = 'block';
+  }
+
+  /* ── RENDER SCORE ── */
+  function renderScore(result) {
+    const score = result.score;
+    document.getElementById('scoreCircle').style.setProperty('--pct', score);
+    document.getElementById('scoreNum').textContent = score;
+    document.getElementById('scoreVerdict').textContent =
+      score >= 80 ? 'Excellent match' :
+      score >= 60 ? 'Good match' :
+      score >= 40 ? 'Average match' : 'Needs work';
+
+    const tipList = document.getElementById('tipList');
+    tipList.innerHTML = '';
+
+    result.tips.forEach(tip => {
+      const el = document.createElement('div');
+      el.className = `tip-item ${tip.type}`;
+      el.innerHTML = `<span class="tip-dot">${tip.type === 'good' ? '✓' : tip.type === 'warn' ? '⚠' : '✕'}</span><span>${tip.text}</span>`;
+      tipList.appendChild(el);
+    });
+  }
+
+  /* ── PAYMENT HANDLER ── */
+  function handlePayment() {
+    /*
+      REAL INTEGRATION:
+      1. Call your backend POST /create-order → returns Razorpay order_id
+      2. Open Razorpay checkout with order_id
+      3. On success callback → call POST /verify-payment → get PDF download URL
+      4. Trigger PDF download
+
+      For now: show success state after mock payment
+    */
+    showToast('💳 Opening payment...');
+
+    // Mock: just unlock after 1.5s
+    setTimeout(() => {
+      document.getElementById('resumeContent').classList.remove('locked');
+      document.getElementById('paywallOverlay').style.display = 'none';
+      showToast('✓ Payment successful! Resume unlocked.');
+      triggerDownload();
+    }, 1500);
+
+    /* ── REAL RAZORPAY (uncomment and configure) ──
+    fetch(`${API_BASE}/create-order`, { method: 'POST' })
+      .then(r => r.json())
+      .then(order => {
+        const options = {
+          key: 'rzp_live_YOUR_KEY',
+          amount: 4900, // paise
+          currency: 'INR',
+          name: 'ResumeForge AI',
+          description: 'Resume Download',
+          order_id: order.id,
+          handler: function(response) {
+            fetch(`${API_BASE}/verify-payment`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(response)
+            }).then(r => r.blob()).then(blob => {
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url; a.download = 'resume.pdf'; a.click();
+              showToast('✓ Resume downloaded!');
+            });
+          },
+          prefill: { name: document.getElementById('name').value },
+          theme: { color: '#4f46e5' }
+        };
+        new Razorpay(options).open();
+      });
+    */
+  }
+
+  /* ── MOCK PDF DOWNLOAD ── */
+  function triggerDownload() {
+    const content = document.getElementById('resumeContent').innerText;
+    const blob = new Blob([content], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `resume_${document.getElementById('name').value.replace(/\s/g,'_')}.txt`;
+    a.click();
+    // In production: download actual PDF from backend
+  }
+
+  /* ── COVER LETTER TOGGLE ── */
+  function toggleCover() {
+    const body = document.getElementById('coverBody');
+    const btn  = document.getElementById('coverToggle');
+    const arr  = document.getElementById('coverArrow');
+    body.classList.toggle('open');
+    btn.classList.toggle('open');
+    arr.textContent = body.classList.contains('open') ? '▴' : '▾';
+  }
+
+  /* ── WHATSAPP SHARE ── */
+  function shareWhatsApp() {
+    const msg = encodeURIComponent(
+      `🔥 Got my internship resume made by AI in 60 seconds!\nResumeForge AI — ₹49 only 👇\n${window.location.href}`
+    );
+    window.open(`https://wa.me/?text=${msg}`, '_blank');
+  }
+
+  /* ── UTILS ── */
+  function setLoading(on) {
+    const btn = document.getElementById('generateBtn');
+    const ldr = document.getElementById('loader');
+    const txt = document.getElementById('btnText');
+    btn.disabled = on;
+    ldr.style.display = on ? 'block' : 'none';
+    txt.textContent = on ? 'Generating with Gemini...' : '✦ Generate My Resume';
+  }
+
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  /* ── MOCK DATA (replace with real Gemini response) ── */
+  function getMockResult(data) {
+    return {
+      summary: `Motivated ${data.branch} student at ${data.college} with hands-on experience in ${data.skills.split(',').slice(0,3).join(', ')}. Built end-to-end AI-powered applications and published research via IEEE. Seeking to apply analytical and development skills in a ${data.role} internship role.`,
+      projects: [
+        {
+          name: data.project1.split('—')[0].trim() || 'Project 1',
+          bullets: [
+            'Built a full-stack AI application integrating LLM APIs with a Python/Flask backend, reducing manual processing time by ~70%.',
+            'Implemented PDF parsing pipeline using PyMuPDF, processing 50+ document types with 95%+ accuracy.',
+            'Deployed production-ready API handling 100+ daily requests with proper error handling and logging.'
+          ]
+        },
+        {
+          name: data.project2.split('—')[0].trim() || 'Project 2',
+          bullets: [
+            'Designed and launched a multi-page responsive web portal serving regional news content to 500+ monthly visitors.',
+            'Integrated YouTube Live embeds and dynamic content sections using HTML5/CSS3 best practices.',
+            'Optimized page load speed by 40% through asset compression and lazy loading techniques.'
+          ]
+        }
+      ],
+      cover_letter: `I am genuinely excited to apply for this ${data.role} internship role. Having followed your work closely, I believe my background aligns well with what you're building — and I'm eager to contribute from day one.\n\nOver the past year, I've built several end-to-end projects, most notably ${data.project1.split('—')[0].trim() || 'an AI-powered application'}, where I handled the complete development lifecycle from architecture to deployment. My core skills include ${data.skills.split(',').slice(0,4).join(', ')}, and I've published research through IEEE which reflects my ability to think rigorously and communicate technical ideas clearly.\n\nI'm available to join immediately and can dedicate full time to this role. I'd love the chance to show you what I can do — even a brief conversation would mean a lot.`,
+      score: 74,
+      tips: [
+        { type: 'good', text: 'Strong project descriptions with technical detail.' },
+        { type: 'warn', text: 'Add quantified results (numbers, percentages, user counts).' },
+        { type: 'warn', text: 'Include keywords from the JD in your skills section.' },
+        { type: 'miss', text: 'Missing: GPA (add if above 7.5), GitHub profile link.' }
+      ]
+    };
+  }
+</script>
+</body>
+</html>

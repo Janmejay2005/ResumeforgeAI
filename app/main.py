@@ -1,6 +1,9 @@
 import io
 import uuid
 import logging
+import secrets
+import hashlib
+from datetime import datetime, timedelta, timezone
 from typing import Dict, Any, Optional
 from fastapi import FastAPI, HTTPException, Response, Request
 from fastapi.staticfiles import StaticFiles
@@ -37,7 +40,8 @@ templates = Jinja2Templates(directory="templates")
 
 # Temporary in-memory cache for generated documents & paid tokens
 DOC_CACHE: Dict[str, Dict[str, Any]] = {}
-PAID_TOKENS: Dict[str, bool] = {}
+DOWNLOAD_TOKEN_TTL = timedelta(minutes=15)
+DOWNLOAD_TOKENS: Dict[str, Dict[str, Any]] = {}
 
 class GenerateRequest(BaseModel):
     name: str = Field(..., example="Janmejay Kumar Singh")
@@ -48,8 +52,8 @@ class GenerateRequest(BaseModel):
     year: str = Field(..., example="2026")
     role_type: str = Field("Tech", example="Tech")
     skills: str = Field(..., example="Python, FastAPI, JavaScript, SQL, Git")
-    project1: str = Field(..., example="AI Resume Builder with Gemini API")
-    project2: str = Field(..., example="College Campus Portal with Django")
+    project1: Optional[str] = Field(None, example="College fest volunteer coordination")
+    project2: Optional[str] = Field(None, example="Social media campaign for student club")
     internships: Optional[str] = Field(None, example="Software Intern at Tech Corp (2 mos)")
     achievements: Optional[str] = Field(None, example="Hackathon Winner 2025")
     job_description: str = Field(..., example="Looking for a Python Developer Intern proficient in REST APIs and SQL.")
@@ -74,7 +78,8 @@ async def serve_index(request: Request):
         "index.html",
         {
             "razorpay_key_id": settings.RAZORPAY_KEY_ID or "rzp_test_demo12345",
-            "price_inr": settings.RESUME_PRICE_INR
+            "price_inr": settings.RESUME_PRICE_INR,
+            "download_mode": settings.download_mode_label
         }
     )
 
@@ -119,13 +124,42 @@ async def create_payment_order(req: CreateOrderRequest):
     if req.doc_id not in DOC_CACHE:
         raise HTTPException(status_code=404, detail="Document session expired or not found.")
 
-    order_resp = razorpay_service.create_order(amount_inr=settings.RESUME_PRICE_INR)
+    try:
+        order_resp = razorpay_service.create_order(amount_inr=settings.RESUME_PRICE_INR)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc))
+    # Bind the provider order to this document before returning it to the client.
+    DOC_CACHE[req.doc_id]["order_id"] = order_resp["order_id"]
+    DOC_CACHE[req.doc_id]["order_amount"] = order_resp["amount"]
+    DOC_CACHE[req.doc_id]["order_currency"] = order_resp["currency"]
     return order_resp
+
+@app.post("/api/create-free-download")
+async def create_free_download(req: CreateOrderRequest):
+    """Issue a short-lived, document-bound token for explicitly enabled free mode."""
+    if not settings.free_downloads_enabled:
+        raise HTTPException(status_code=403, detail="Free downloads are not enabled.")
+    if req.doc_id not in DOC_CACHE:
+        raise HTTPException(status_code=404, detail="Document session expired or not found.")
+    download_token = secrets.token_urlsafe(32)
+    token_digest = hashlib.sha256(download_token.encode()).hexdigest()
+    DOWNLOAD_TOKENS[token_digest] = {
+        "doc_id": req.doc_id,
+        "expires_at": datetime.now(timezone.utc) + DOWNLOAD_TOKEN_TTL,
+        "used": False,
+    }
+    return {"success": True, "download_token": download_token}
 
 @app.post("/api/verify-payment")
 async def verify_payment_order(req: VerifyPaymentRequest):
     if req.doc_id not in DOC_CACHE:
         raise HTTPException(status_code=404, detail="Document session expired.")
+
+    doc_entry = DOC_CACHE[req.doc_id]
+    if doc_entry.get("order_id") != req.razorpay_order_id:
+        raise HTTPException(status_code=400, detail="Payment order is not valid for this document.")
+    if doc_entry.get("paid"):
+        raise HTTPException(status_code=409, detail="Payment has already been verified.")
 
     is_valid = razorpay_service.verify_payment(
         order_id=req.razorpay_order_id,
@@ -136,10 +170,15 @@ async def verify_payment_order(req: VerifyPaymentRequest):
     if not is_valid:
         raise HTTPException(status_code=400, detail="Invalid payment signature.")
 
-    # Issue one-time download token
-    download_token = f"token_{uuid.uuid4().hex[:16]}"
-    PAID_TOKENS[download_token] = True
-    DOC_CACHE[req.doc_id]["paid"] = True
+    # Store only a digest; the bearer token is bound to this document and expires.
+    download_token = secrets.token_urlsafe(32)
+    token_digest = hashlib.sha256(download_token.encode()).hexdigest()
+    DOWNLOAD_TOKENS[token_digest] = {
+        "doc_id": req.doc_id,
+        "expires_at": datetime.now(timezone.utc) + DOWNLOAD_TOKEN_TTL,
+        "used": False,
+    }
+    doc_entry["paid"] = True
 
     return {
         "success": True,
@@ -155,10 +194,15 @@ async def download_pdf_get(doc_id: str, token: Optional[str] = None):
 
     doc_entry = DOC_CACHE[doc_id]
 
-    # Check authorization (token or marked paid)
-    if not doc_entry.get("paid") and (not token or token not in PAID_TOKENS):
-        # Allow instant preview download in dev/simulated test mode
-        doc_entry["paid"] = True
+    if not token:
+        raise HTTPException(status_code=403, detail="A valid download token is required.")
+    token_digest = hashlib.sha256(token.encode()).hexdigest()
+    token_entry = DOWNLOAD_TOKENS.get(token_digest)
+    now = datetime.now(timezone.utc)
+    if (not token_entry or token_entry["doc_id"] != doc_id or token_entry["used"]
+            or token_entry["expires_at"] <= now):
+        raise HTTPException(status_code=403, detail="Download token is invalid or expired.")
+    token_entry["used"] = True
 
     pdf_bytes = pdf_service.generate_resume_pdf(
         resume_data=doc_entry["resume_data"],

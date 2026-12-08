@@ -33,6 +33,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const tabResume = document.getElementById('tabResume');
     const tabCoverLetter = document.getElementById('tabCoverLetter');
 
+    const downloadMode = document.body.dataset.downloadMode || 'paid';
+    const downloadModeHint = document.getElementById('downloadModeHint');
+    if (downloadMode === 'free') {
+        btnPayDownload.innerHTML = '<i class="fa-solid fa-download"></i> Download PDF — Free';
+        if (downloadModeHint) downloadModeHint.textContent = 'Free testing mode — no payment is collected';
+    }
+
     // 1. Role Badge Selection
     roleBadges.forEach(badge => {
         badge.addEventListener('click', () => {
@@ -250,7 +257,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             btnPayDownload.disabled = true;
-            btnPayDownload.textContent = "Initiating Payment...";
+            btnPayDownload.textContent = downloadMode === 'free' ? "Preparing download..." : "Initiating Payment...";
+
+            if (downloadMode === 'free') {
+                const freeResp = await fetch('/api/create-free-download', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ doc_id: currentDocId })
+                });
+                const freeData = await freeResp.json();
+                if (!freeResp.ok || !freeData.success) throw new Error(freeData.detail || 'Could not prepare download.');
+                currentDownloadToken = freeData.download_token;
+                watermarkOverlay.classList.add('hidden');
+                previewResume.classList.remove('filter', 'blur-sm', 'preview-content-blurred');
+                previewCoverLetter.classList.remove('filter', 'blur-sm', 'preview-content-blurred');
+                btnPayDownload.classList.add('hidden');
+                btnDirectDownload.classList.remove('hidden');
+                triggerPdfDownload();
+                return;
+            }
 
             const orderResp = await fetch('/api/create-order', {
                 method: 'POST',
@@ -324,7 +348,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Unblur preview & hide watermark overlay
                 watermarkOverlay.classList.add('hidden');
-                previewResume.classList.remove('filter', 'blur-sm');
+                previewResume.classList.remove('filter', 'blur-sm', 'preview-content-blurred');
+                previewCoverLetter.classList.remove('filter', 'blur-sm', 'preview-content-blurred');
 
                 btnPayDownload.classList.add('hidden');
                 btnDirectDownload.classList.remove('hidden');

@@ -26,7 +26,7 @@ class RazorpayService:
         amount_paise = amount_inr * 100
         receipt = f"rec_{uuid.uuid4().hex[:10]}"
 
-        if self.client:
+        if self.client and not settings.free_downloads_enabled:
             try:
                 order_data = {
                     "amount": amount_paise,
@@ -46,7 +46,10 @@ class RazorpayService:
             except Exception as e:
                 logger.error(f"Error creating Razorpay order: {e}")
 
-        # Simulated Order for instant demoing without active Merchant keys
+        if not settings.simulated_payments_enabled:
+            raise RuntimeError("Payment provider is not configured for live payments")
+
+        # Simulated orders are explicitly restricted to a local/test environment.
         simulated_id = f"order_sim_{uuid.uuid4().hex[:12]}"
         return {
             "success": True,
@@ -59,9 +62,14 @@ class RazorpayService:
 
     def verify_payment(self, order_id: str, payment_id: str, signature: str) -> bool:
         """Verifies HMAC signature of Razorpay payment."""
-        if order_id.startswith("order_sim_") or not self.key_secret:
+        if order_id.startswith("order_sim_"):
+            if not settings.simulated_payments_enabled:
+                return False
             logger.info(f"Verified simulated payment for order {order_id}")
             return True
+
+        if not self.key_secret:
+            return False
 
         try:
             msg = f"{order_id}|{payment_id}"

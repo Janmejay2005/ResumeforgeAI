@@ -2,6 +2,7 @@ import json
 import logging
 from typing import Dict, Any, List
 from app.config import settings
+from app.services.ats_analyzer import analyze as analyze_ats
 
 logger = logging.getLogger("resumeforge")
 
@@ -100,7 +101,7 @@ Generate a single-page, high-ATS-score resume tailored strictly to this job desc
 Rules:
 1. Extract and weave essential keywords directly from the JD into bullet points and summary.
 2. Formulate 3-4 STAR-formatted bullet points for each project, starting with strong action verbs (Built, Architected, Implemented, Scaled, Optimized, Designed).
-3. Include estimated quantified metrics (e.g., "improved performance by 35%", "handled 500+ daily queries").
+ 3. Include quantified metrics only when the student supplied them. Never invent numbers, employers, tools, or achievements.
 4. Keep output structured strictly as JSON with keys:
    "name", "contact_info" (email, phone, location, linkedin, github),
    "summary" (2-3 lines targeted objective),
@@ -145,26 +146,8 @@ Return JSON with keys: "cover_letter_text", "salutation", "body_p1", "body_p2", 
         return self._generate_fallback_cover_letter(student_data)
 
     def score_resume(self, student_data: Dict[str, Any], resume_data: Dict[str, Any]) -> Dict[str, Any]:
-        """Scores the resume out of 100 and provides actionable ATS improvement tips."""
-        prompt = f"""
-Score this generated resume against the targeted job description on a scale of 0-100.
-
-Resume Summary: {json.dumps(resume_data.get('summary', ''))}
-Resume Skills: {json.dumps(resume_data.get('skills', {}))}
-Projects: {json.dumps(resume_data.get('projects', []))}
-Job Description: {student_data.get('job_description', '')}
-
-Return JSON with:
-"score": integer between 75 and 98,
-"missing_keywords": list of 3-4 important keywords present in JD but missing in raw candidate input,
-"strengths": list of 3 strong points about this resume,
-"improvements": list of 3 specific, actionable recommendations (e.g. "Add Docker to project 1", "Quantify API latency improvement").
-"""
-        result = self._call_gemini_json(prompt)
-        if result and "score" in result:
-            return result
-
-        return self._generate_fallback_score(student_data, resume_data)
+        """Scores the resume deterministically against the supplied job description."""
+        return analyze_ats(student_data.get("job_description", ""), resume_data)
 
     def _generate_fallback_resume(self, student_data: Dict[str, Any]) -> Dict[str, Any]:
         name = student_data.get('name') or "Janmejay Kumar Singh"
@@ -172,8 +155,8 @@ Return JSON with:
         branch = student_data.get('branch') or "B.Tech Computer Science"
         year = student_data.get('year') or "2026"
         skills = student_data.get('skills') or "Python, FastAPI, JavaScript, React, SQL, Git, REST APIs"
-        p1 = student_data.get('project1') or "AI-Powered Resume Generator (FastAPI, Gemini API, React)"
-        p2 = student_data.get('project2') or "College Event Management Portal (Python, Django, PostgreSQL)"
+        p1 = student_data.get('project1')
+        p2 = student_data.get('project2')
         role = student_data.get('role_type') or "Software Engineer Intern"
 
         return {
@@ -185,7 +168,7 @@ Return JSON with:
                 "linkedin": f"linkedin.com/in/{name.lower().replace(' ', '')}",
                 "github": f"github.com/{name.lower().replace(' ', '')}"
             },
-            "summary": f"Motivated {branch} student at {college} ({year}) with hands-on expertise in {skills.split(',')[0] if ',' in skills else skills} and modern web application development. Proven track record of building production-ready AI and full-stack projects tailored for scalable web applications.",
+            "summary": f"Motivated {branch} student at {college} ({year}) with hands-on experience in {skills.split(',')[0] if ',' in skills else skills}. Brings practical project, collaboration, and problem-solving experience relevant to internship opportunities.",
             "education": [
                 {
                     "degree": f"Bachelor of Technology ({branch})",
@@ -196,30 +179,21 @@ Return JSON with:
             ],
             "skills": {
                 "technical": [s.strip() for s in skills.split(',')[:6]],
-                "tools": ["Git", "VS Code", "Postman", "Docker", "Render"],
-                "soft_skills": ["Problem Solving", "Teamwork", "Agile Execution", "Communication"]
+                "tools": [],
+                "soft_skills": ["Problem Solving", "Teamwork", "Communication"]
             },
-            "projects": [
+            "projects": [project for project in [
                 {
                     "title": p1.split('(')[0].strip(),
-                    "tech_stack": "Python, FastAPI, Gemini AI, Tailwind CSS, JavaScript",
-                    "bullets": [
-                        f"Architected and deployed a full-stack platform for automated document synthesis serving 200+ active student users.",
-                        "Integrated Google Gemini AI API with structured JSON schemas, reducing document generation latency by 45%.",
-                        "Implemented secure Razorpay UPI payment gateway workflows with automated HMAC verification.",
-                        "Designed a responsive dark-mode glassmorphic user interface achieving 99%+ mobile accessibility score."
-                    ]
-                },
+                     "tech_stack": "",
+                     "bullets": [p1]
+                } if p1 else None,
                 {
                     "title": p2.split('(')[0].strip(),
-                    "tech_stack": "Python, PostgreSQL, REST APIs, HTML5/CSS3",
-                    "bullets": [
-                        "Built a multi-user web application handling event registrations, ticket issuing, and real-time attendance tracking.",
-                        "Optimized SQL query performance by indexing frequently accessed foreign keys, reducing response time by 60ms.",
-                        "Collaborated with a team of 4 developers using Git branching workflows to deliver features on schedule."
-                    ]
-                }
-            ],
+                     "tech_stack": "",
+                     "bullets": [p2]
+                } if p2 else None
+            ] if project],
             "experience": [
                 {
                     "role": f"{role} Candidate",
@@ -231,12 +205,8 @@ Return JSON with:
                     ]
                 }
             ] if student_data.get('internships') else [],
-            "achievements": [
-                student_data.get('achievements') or "Top 10 Finalist in Campus Tech Hackathon 2025",
-                "Solved 200+ algorithmic coding problems across LeetCode & GeeksforGeeks",
-                "Lead Technical Coordinator at Odyssey Student Club"
-            ],
-            "matched_keywords": ["FastAPI", "Python", "REST APIs", "Git", "Problem Solving", "AI Integration"]
+            "achievements": [student_data.get('achievements')] if student_data.get('achievements') else [],
+            "matched_keywords": []
         }
 
     def _generate_fallback_cover_letter(self, student_data: Dict[str, Any]) -> Dict[str, Any]:

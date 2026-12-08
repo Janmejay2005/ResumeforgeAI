@@ -13,7 +13,7 @@
     <!-- Razorpay Checkout SDK -->
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
-<body>
+<body data-download-mode="{{ download_mode }}">
 
     <!-- Navigation Header -->
     <header style="border-bottom: 1px solid var(--border-glass); padding: 18px 0; background: rgba(9, 13, 22, 0.8); backdrop-filter: blur(12px); sticky: top: 0; z-index: 50;">
@@ -122,13 +122,13 @@
                 <!-- Projects Grid -->
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px;">
                     <div class="form-group">
-                        <label class="form-label" for="project1">Project 1 *</label>
-                        <textarea id="project1" name="project1" class="form-textarea" placeholder="Describe Project 1 (e.g. E-commerce website using Python & React for student items)..." required></textarea>
+                         <label class="form-label" for="project1">Project / Event / Portfolio Item</label>
+                         <textarea id="project1" name="project1" class="form-textarea" placeholder="Describe a project, event, campaign, volunteer role, or portfolio item..."></textarea>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="project2">Project 2 *</label>
-                        <textarea id="project2" name="project2" class="form-textarea" placeholder="Describe Project 2 (e.g. AI Chatbot using Gemini API for campus query assistance)..." required></textarea>
+                         <label class="form-label" for="project2">Another Relevant Experience (Optional)</label>
+                         <textarea id="project2" name="project2" class="form-textarea" placeholder="Add another project, event, internship task, freelance job, or achievement..."></textarea>
                     </div>
                 </div>
 
@@ -250,21 +250,21 @@
                                 </div>
                                 <h3 style="font-size: 1.3rem; font-weight: 700; color: #ffffff; margin-bottom: 6px;">Your Resume is Ready!</h3>
                                 <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;">
-                                    Unlock clean single-page PDF download + Cover Letter.
-                                </p>
-                                <button id="btnPayDownload" class="btn-primary" style="width: 100%; font-size: 1.05rem; padding: 14px;">
-                                    <i class="fa-solid fa-download"></i> Unlock & Download PDF — ₹49
-                                </button>
+                                     Clean, ATS-friendly PDF download + cover letter.
+                                 </p>
+                                 <button id="btnPayDownload" class="btn-primary" style="width: 100%; font-size: 1.05rem; padding: 14px;">
+                                     <i class="fa-solid fa-download"></i> Unlock & Download PDF — ₹49
+                                 </button>
                                 <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 10px;">
-                                    Instant UPI / Card Payment via Razorpay
+                                     <span id="downloadModeHint">Instant UPI / Card Payment via Razorpay</span>
                                 </p>
                             </div>
                         </div>
 
                         <!-- Direct Download Button (After Payment) -->
                         <div style="text-align: center; margin-bottom: 16px;">
-                            <button id="btnDirectDownload" class="btn-primary hidden" style="font-size: 1.05rem; padding: 14px 28px; background: linear-gradient(135deg, #10b981, #059669);">
-                                <i class="fa-solid fa-file-pdf"></i> Download PDF Resume Again
+                                 <button id="btnDirectDownload" class="btn-primary hidden" style="font-size: 1.05rem; padding: 14px 28px; background: linear-gradient(135deg, #10b981, #059669);">
+                                 <i class="fa-solid fa-file-pdf"></i> Download PDF Resume
                             </button>
                         </div>
 
